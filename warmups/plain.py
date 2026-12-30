@@ -17,16 +17,16 @@ def warmup3():
 
 def warmup4():
     nums = [1,2,3,4,5]
-    sum = 0
+    total = 0
     for i in nums:
-        sum += i
+        total += i
 
-    print(f"the sum of the 'nums' array is {sum}")
+    print(f"the sum of the 'nums' array is {total}")
 
 
 def warmup5():
     nums = [6, 3, 9, 35]
-    temp = 0
+    temp = float('-inf')
     for i in nums:
         if temp < i:
             temp = i
@@ -69,4 +69,6 @@ def main():
     warmup5()
     warmup6()
     warmup7()
-main()
+
+if __name__ == "__main__":
+    main()
