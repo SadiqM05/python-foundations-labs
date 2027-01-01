@@ -1,7 +1,9 @@
 class BankAccount:
-    def __init__(self, _balance=0, owner=None):
-        self._balance = _balance
+    def __init__(self, owner, balance=0):
+        if balance < 0:
+            raise ValueError("Initial balance cannot be negative.")
         self.owner = owner
+        self._balance = balance
 
     def deposit(self, amount):
         if amount > 0:
@@ -23,14 +25,14 @@ class BankAccount:
         return self._balance
 
 def main():
-    account1 = BankAccount(100, "John Doe")
-    account2 = BankAccount(50, "Jane Smith")
+    account1 = BankAccount("John Doe", 100)
+    account2 = BankAccount("Jane Smith", 50)
 
     print(f"Account 1 balance: ${account1.get_balance()}")
     print(f"Account 2 balance: ${account2.get_balance()}")
 
-    account1.deposit(50)
-    account2.deposit(100)
+    account1.deposit(20)
+    account2.deposit(20)
 
     print(f"Account 1 balance: ${account1.get_balance()}")
     print(f"Account 2 balance: ${account2.get_balance()}")
